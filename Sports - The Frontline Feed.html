@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lannister Spikers, Pinadapa ang Baratheon Tamaraws; Pasok sa Provincial Meet - The Frontline Feed</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-yellow: #FFD700;
+      --gold: #D4AF37;
+      --dark-text: #2C2C2C;
+      --light-bg: #F5F5F0;
+      --paper-white: #FAF9F6;
+      --accent-blue: #1E3A5F;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Publication Header */
+    .pub-header {
+      background: linear-gradient(135deg, var(--paper-white) 0%, var(--light-bg) 100%);
+      padding: clamp(15px, 3vw, 25px) clamp(15px, 3vw, 30px);
+      border-bottom: 3px solid var(--accent-blue);
+    }
+
+    .pub-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .pub-brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 15px);
+    }
+
+    .pub-mascot {
+      width: clamp(40px, 8vw, 60px);
+      height: clamp(40px, 8vw, 60px);
+      background: radial-gradient(circle, var(--primary-yellow) 30%, var(--gold) 70%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 4vw, 30px);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+      flex-shrink: 0;
+    }
+
+    .pub-info h1 {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      color: var(--dark-text);
+      letter-spacing: -0.5px;
+    }
+
+    .pub-info span {
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pub-date {
+      font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      color: #888;
+      font-weight: 500;
+    }
+
+    /* Article Container */
+    .article-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 30px);
+    }
+
+    /* Article Header Image - FIXED HEIGHT 259.31px */
+    .article-hero {
+      background: url(38632c2c-1f35-46a1-819e-f89967d7d067.jpg) center/cover no-repeat;
+      border-radius: 8px;
+      height: 100px;
+      /* EXACT Y-SIZE */
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4rem, 10vw, 7rem);
+      margin-bottom: clamp(25px, 5vw, 40px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Article Meta */
+    .article-category {
+      display: inline-block;
+      background: var(--primary-yellow);
+      color: var(--dark-text);
+      padding: 6px 18px;
+      font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .article-title {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--dark-text);
+    }
+
+    .article-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 25px;
+      border-bottom: 2px solid var(--primary-yellow);
+      margin-bottom: 30px;
+    }
+
+    .author-avatar {
+      width: clamp(45px, 8vw, 55px);
+      height: clamp(45px, 8vw, 55px);
+      border-radius: 50%;
+      background: url(NJ.jpg) center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.3rem, 3vw, 1.6rem);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .author-details {
+      flex: 1;
+    }
+
+    .author-name {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-weight: 700;
+      color: var(--dark-text);
+      margin-bottom: 3px;
+    }
+
+    .author-role {
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      color: var(--accent-blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .article-date {
+      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+      color: #888;
+    }
+
+    /* Article Body */
+    .article-body {
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .article-body p {
+      margin-bottom: 25px;
+    }
+
+    .article-body p:first-of-type::first-letter {
+      font-size: clamp(3rem, 6vw, 4rem);
+      font-weight: 700;
+      float: left;
+      line-height: 1;
+      padding-right: 12px;
+      color: var(--accent-blue);
+    }
+
+    /* Article Image Placeholder */
+    .article-image {
+      background:
+        border-radius: 8px;
+      min-height: clamp(180px, 30vw, 250px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin: 30px 0;
+      color: #999;
+    }
+
+    .image-caption {
+      text-align: center;
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      color: #777;
+      font-style: italic;
+      margin-top: -20px;
+      margin-bottom: 30px;
+    }
+
+    /* Stats Box */
+    .stats-box {
+      background: var(--paper-white);
+      border-radius: 8px;
+      padding: clamp(20px, 4vw, 30px);
+      margin: 30px 0;
+      border-left: 5px solid var(--primary-yellow);
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .stats-title {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 15px 10px;
+      background: var(--light-bg);
+      border-radius: 6px;
+    }
+
+    .stat-number {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--accent-blue);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      text-align: center;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .section-divider::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #ddd;
+    }
+
+    .section-divider span {
+      background: var(--light-bg);
+      padding: 0 20px;
+      position: relative;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+    }
+
+    /* Tags */
+    .article-tags {
+      margin-top: 40px;
+      padding-top: 25px;
+      border-top: 2px solid var(--primary-yellow);
+    }
+
+    .tags-label {
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: var(--dark-text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--paper-white);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      color: #555;
+      border: 1px solid #ddd;
+    }
+
+    /* Author Bio Box */
+    .author-bio {
+      background: var(--paper-white);
+      border-radius: 8px;
+      padding: clamp(20px, 4vw, 30px);
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .author-bio-avatar {
+      width: clamp(60px, 10vw, 80px);
+      height: clamp(60px, 10vw, 80px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--primary-yellow) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      flex-shrink: 0;
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .author-bio-content h4 {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      margin-bottom: 8px;
+      color: var(--dark-text);
+    }
+
+    .author-bio-content p {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* FULL WIDTH FOOTER - Covers the edge */
+    .site-footer {
+      background: var(--dark-text);
+      color: white;
+      padding: clamp(40px, 6vw, 60px) clamp(20px, 4vw, 40px);
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .site-footer h3 {
+      color: var(--primary-yellow);
+      margin-bottom: 15px;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+    }
+
+    .site-footer p {
+      color: #aaa;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #444;
+      color: #777;
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .article-byline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .author-bio {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .author-bio-avatar {
+        margin: 0 auto;
+      }
+    }
+  </style>
+  <base target="_blank">
+</head>
+
+<body>
+
+  <!-- Publication Header -->
+  <header class="pub-header">
+    <div class="pub-container">
+      <div class="pub-brand">
+        <div class="pub-mascot">☀️</div>
+        <div class="pub-info">
+          <h1>The Frontline Feed</h1>
+          <span>Volume 1 • Issue 1</span>
+        </div>
+      </div>
+      <div class="pub-date">April 14, 2025</div>
+    </div>
+  </header>
+
+  <!-- Article -->
+  <article class="article-wrapper">
+
+    <!-- Hero Image -->
+    <div class="article-hero"></div>
+
+    <!-- Article Meta -->
+    <span class="article-category">Sports Feature</span>
+    <h1 class="article-title">Lannister Spikers, Pinadapa ang Baratheon Tamaraws; Pasok sa Provincial Meet
+    </h1>
+
+    <div class="article-byline">
+      <div class="author-avatar"></div>
+      <div class="author-details">
+        <div class="author-name">NJ Gray P. Tilcag</div>
+        <div class="author-role">Sports Writer</div>
+      </div>
+      <div class="article-date">April 14, 2025 • 4 min read</div>
+    </div>
+
+    <!-- Article Body -->
+    <div class="article-body">
+      <p>Nanalo ang koponang Lannister Spikers sa isang malaking laban nila ng Baratheon Tammaraw noong Nobyembre 20,
+        2025. Ginanap ang laro sa Benguet State University Open Court. Nagtapos ang laban sa score na 25-18, 22-25,
+        25-19, at 25-21.</p>
+      <div class="stats-box">
+        <div class="stats-title">Resulta ng Laban ng Lannister Spikers at Baratheon Tamaraws</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">25-18</span>
+            <span class="stat-label">Set 1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">22-25</span>
+            <span class="stat-label">Set 2</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">25-19</span>
+            <span class="stat-label">Set 3</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">25-21</span>
+            <span class="stat-label">Set 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p>Ang team captain nila na si Andrie Brennan P. Briones ang naging star player ng laro. Nakakuha siya ng kabuuang
+      22 puntos. Nakagawa siya ng 15 na malalakas na spikes at 7 na Ace serves. Isa pang manlalaro ay si Jonicou
+      Solinon. Siya ang setter at “utak” ng Lannister spikers, meron siyang magandang koordinasyon at tumpak ang kanyang
+      mga set kaya naging maayos ang kanyang mga pasa sa kanyang mga kakampi. Naging usap-usapan ang kanilang technique
+      na “quick spike” na sumurpresa sa mga manonood dahil ito ay isang mabilis na set and spike system. Dahil dito,
+      nakuha nila ang atensyon at malakas na suporta mula sa mga manonood.</p>
+
+    <p>Ayon sa coach nila na si Coach Reynald Calicdan. "Pinatunayan ng Lannister Spikers na kaya nilang makipagsabayan
+      at magwagi dahil sa puso at determinasyon," sabi ng coach sa isang panayam. Para naman kay Briones, ang panalong
+      ito ay simula pa lamang. "Hindi lang ito isang panalo kundi inspirasyon para mas pagbutihin namin ang laro para sa
+      Provincial Meet," pahayag ng kapitan. </p>
+
+    <!-- Section Divider -->
+    <div class="section-divider">
+      <span>⚡</span>
+    </div>
+
+    <p>Inorganisa ng BSU-SLS itong tournament na ito para maitaguyod ang sportsmanship ng mga athleta at suportahan ang
+      grassroots development ng volleyball sa mga kabataan. Dahil sa ipinakitang bilis ng kanilang set and spike system
+      at matatag na komunikasyon sa court, lalong tumibay ang loob ng Lannister Spikers sa kanilang mithiing makuha
+      ginto sa paparating na Provincial Athletic Meet.
+    <p style="text-align: right;"><br><i>Tilcag, NJ Gray P.</i></p>
+    </div>
+
+  </article>
+
+  <!-- FULL WIDTH FOOTER - Outside article wrapper to cover edges -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <h3>The Frontline Feed</h3>
+      <p>The official student publication documenting the 2025 Division Schools Press Conference. Celebrating youth
+        journalism excellence across all platforms.</p>
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Frontline Feed. All rights reserved. | Benguet State University - Secondary Laboratory School
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

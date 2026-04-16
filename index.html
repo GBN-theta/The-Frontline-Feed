@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Frontline Feed - Student Publication</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-yellow: #FFD700;
+      --gold: #D4AF37;
+      --dark-text: #2C2C2C;
+      --light-bg: #F5F5F0;
+      --paper-white: #FAF9F6;
+      --accent-blue: #1E3A5F;
+      --card-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+      --hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--paper-white) 0%, var(--light-bg) 100%);
+      padding: clamp(20px, 5vw, 40px) clamp(15px, 3vw, 30px);
+      text-align: center;
+      border-bottom: 4px solid var(--accent-blue);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(15px, 3vw, 30px);
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .mascot {
+      width: clamp(80px, 15vw, 150px);
+      height: clamp(80px, 15vw, 150px);
+      background: radial-gradient(circle, var(--primary-yellow) 30%, var(--gold) 70%);
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .mascot::before {
+      content: "☀️";
+      font-size: clamp(40px, 8vw, 80px);
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    .title-section {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .title-section {
+        text-align: left;
+      }
+    }
+
+    .main-title {
+      font-size: clamp(1.8rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--dark-text);
+      text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: var(--dark-text);
+      margin-top: 10px;
+      font-weight: 600;
+      max-width: 500px;
+      line-height: 1.4;
+    }
+
+    .volume-info {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 6px 20px;
+      background: var(--accent-blue);
+      color: white;
+      font-weight: 600;
+      font-size: clamp(0.8rem, 1.5vw, 1rem);
+      letter-spacing: 2px;
+    }
+
+    /* Navigation */
+    .nav {
+      background: var(--accent-blue);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav li {
+      position: relative;
+    }
+
+    .nav a {
+      display: block;
+      padding: clamp(12px, 2vw, 18px) clamp(15px, 3vw, 30px);
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      letter-spacing: 1px;
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-yellow);
+    }
+
+    .nav a.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--primary-yellow);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 30px);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: clamp(40px, 8vw, 80px);
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: clamp(20px, 4vw, 30px);
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--primary-yellow);
+      display: inline-block;
+    }
+
+    /* Home/Hero Section */
+    .hero {
+      background: var(--paper-white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin-bottom: clamp(4px, 8vw, 80px);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hero-image {
+      min-height: clamp(250px, 40vw, 400px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4rem, 10vw, 6rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(45deg,
+          transparent,
+          transparent 10px,
+          rgba(255, 255, 255, 0.1) 10px,
+          rgba(255, 255, 255, 0.1) 20px);
+      animation: shine 20s linear infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-50px);
+      }
+
+      100% {
+        transform: translateX(50px);
+      }
+    }
+
+    .hero-content {
+      padding: clamp(30px, 5vw, 50px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-tag {
+      color: var(--dark-text);
+      padding: 6px 18px;
+      font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 20px;
+      line-height: 1.2;
+      color: var(--dark-text);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    /* Article Cards - One per topic */
+    .article-card {
+      background: var(--paper-white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+      margin-bottom: clamp(30px, 5vw, 40px);
+    }
+
+    .article-card:hover {
+      box-shadow: var(--hover-shadow);
+    }
+
+    .article-header {
+      padding: clamp(30px, 5vw, 50px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(3rem, 8vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .article-body {
+      padding: clamp(20px, 5vw, 30px);
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--primary-yellow);
+      color: var(--dark-text);
+      padding: 5px 15px;
+      font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .article-card h3 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      margin-bottom: 15px;
+      line-height: 1.3;
+      color: var(--dark-text);
+    }
+
+    .article-meta {
+      font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+      color: #888;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .article-card p {
+      color: #555;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+      letter-spacing: 1px;
+      transition: gap 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .read-more:hover {
+      gap: 12px;
+    }
+
+    /* Editorial Section */
+    .editorial-card {
+      background: var(--accent-blue);
+      color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin-bottom: clamp(30px, 5vw, 40px);
+    }
+
+    .editorial-header {
+      background: rgba(255, 255, 255, 0.1);
+      padding: clamp(30px, 5vw, 50px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(3rem, 8vw, 5rem);
+    }
+
+    .editorial-body {
+      padding: clamp(25px, 5vw, 40px);
+      position: relative;
+    }
+
+    .editorial-card h3 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      margin-bottom: 20px;
+      color: var(--primary-yellow);
+      position: relative;
+    }
+
+    .editorial-card p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.8;
+      opacity: 0.95;
+      font-style: italic;
+      position: relative;
+    }
+
+    .editor-box {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    .editor-avatar {
+      width: clamp(50px, 8vw, 60px);
+      height: clamp(50px, 8vw, 60px);
+      border-radius: 50%;
+      background: var(--primary-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      flex-shrink: 0;
+    }
+
+    .editor-info strong {
+      display: block;
+      color: var(--primary-yellow);
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .editor-info span {
+      font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+      opacity: 0.8;
+    }
+
+    /* About Us Section */
+    .about-container {
+      background: var(--paper-white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .about-header {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #2c4a6e 100%);
+      color: white;
+      padding: clamp(30px, 5vw, 50px);
+      text-align: center;
+    }
+
+    .about-header h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .about-header p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      opacity: 0.9;
+    }
+
+    .about-content {
+      padding: clamp(30px, 5vw, 50px);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(30px, 5vw, 40px);
+      margin-bottom: 40px;
+    }
+
+    .about-text h3 {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      margin-bottom: 15px;
+      color: var(--accent-blue);
+    }
+
+    .about-text p {
+      display: flex;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    /* Writers Grid - 1 column on mobile */
+    .writers-section {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 2px solid var(--light-bg);
+    }
+
+    .writers-section h3 {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      margin-bottom: 25px;
+      text-align: center;
+      color: var(--dark-text);
+    }
+
+    .writers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(15px, 3vw, 25px);
+    }
+
+    @media (min-width: 600px) {
+      .writers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .writers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .writers-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .writer-card {
+      background: var(--light-bg);
+      border-radius: 8px;
+      padding: clamp(20px, 4vw, 30px) clamp(15px, 3vw, 20px);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .writer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .writer-photo {
+      width: clamp(80px, 15vw, 100px);
+      height: clamp(80px, 15vw, 100px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--primary-yellow) 100%);
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .writer-card h4 {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      margin-bottom: 5px;
+      color: var(--dark-text);
+    }
+
+    .writer-role {
+      font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+      color: var(--accent-blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .writer-bio {
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--dark-text);
+      color: white;
+      padding: clamp(40px, 8vw, 60px) clamp(20px, 4vw, 30px) 30px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer h3 {
+      color: var(--primary-yellow);
+      margin-bottom: 15px;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+    }
+
+    .footer p {
+      color: #aaa;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      text-align: center;
+      color: #666;
+      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+
+    .image-container {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .editor-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .writer-photo {
+      width: clamp(80px, 15vw, 100px);
+      height: clamp(80px, 15vw, 100px);
+      border-radius: 50%;
+      overflow: hidden;
+      /* IMPORTANT */
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--primary-yellow) 100%);
+    }
+
+    .writer-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* THIS is the key */
+      display: block;
+    }
+  </style>
+  <base target="_blank">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header" id="home">
+    <div class="logo-container">
+      <div class="mascot"></div>
+      <div class="title-section">
+        <h1 class="main-title">The Frontline Feed</h1>
+        <p class="subtitle">Navigating the noise to bring you the stories that define our world.</p>
+        <span class="volume-info">Volume 1 \ Issue 1</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#editorial">Editorial</a></li>
+      <li><a href="#sports">Sports</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- News Section - One Article -->
+    <section class="section" id="news">
+      <h2 class="section-title">Latest News</h2>
+      <article class="article-card">
+        <div class="article-header">
+          <div class="image-container">
+            <img src="e109f29a-8170-4a00-85b3-67e7a3202dbe.jpg" alt="Press Conference"
+              style=" min-height: 220px; quality: 100%;">
+          </div>
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Breaking News</span>
+          <h3>EDCOM II: Itigil ang Mass Promotion para Isalba ang Kalidad ng Edukasyon</h3>
+          <div class="article-meta">April 14, 2025 • By Yenah D. Sangbaan, News Writer</div>
+          <p>Sa isang mahalagang hakbang upang masolusyonan ang krisis sa edukasyon, inirekomenda ng Second
+            Congressional Commission on Education (EDCOM II) ang pormal na pagpapatigil sa mass promotion sa buong
+            siste...</p>
+          <a href="News - The Frontline Feed.html" class="read-more">Continue Reading →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Editorial Section - One Article -->
+    <section class="section" id="editorial">
+      <h2 class="section-title">Editorial</h2>
+      <article class="editorial-card">
+        </div>
+        <div class="editorial-body">
+          <span class="article-tag" style="background: rgba(255,255,255,0.2); color: white;">Editorial</span>
+          <h3>Ang Halaga ng pagtapos ng Mass Promotion</h3>
+          <div class="image-container">
+            <img src="caf52586-cd7c-4690-ade7-6a0a2a316b20.jpg" alt="Editorial Image"
+              sizes="(max-width: 768px) 100vw, 50vw" style="height: 350px">
+          </div>
+          <div class="article-body" style="height: 100px; color: rgba(255,255,255,0.7);">April 14, 2025 • Editorial
+            Board</div>
+          <p>Ang Department of Education ay palaging nagnanais na walang mag-aaral ang maiiwan, ngunit dahil sa mga
+            plano ng pagpapatupad ng mas mahigpit na mga kinakailangan sa promosyon, maaaring hindi na matupad ang
+            hangaring iyon. </p>
+          <p>Ang Ending of Mass Promotion ay nagdulot ng malawakang talakayan sa mga guro, estudyante, at mga magulang,
+            dahil ang mga estudyanteng nahihirapan sa akademya ay maaaring mas mahirapan na umunlad sa mga kinakailangan
+            upang i-promote sa susunod na baitang. Bagama’t mahalaga ang akademikong panununtunan, dapat gawin ang mga
+            karagdagang hakbang upang matiyak ang pagiging patas at mabawasan ang presyon sa mga mag-aaral bago gumawa
+            ng mga pagbabago sa mga patakaran sa promosyon.
+          </p>
+          <p>Ang bagong patakaran ng Department of Education sa promosyon ay nagpapahiwatig na ang mga mag-aaral ay
+            kailangan sumunod sa mas mahigpit na mga kinakailangan upang makamit sa susunod na antas ng baitang. Ayon sa
+            isang pagtataya na isinagawa ng Second Congressional Commission on Education, humigit-kumulang 30.57% lamang
+            ng mga mag-aaral sa Grade 3 ang mahusay sa pagbabasa sa bago panuntunan ng kurikulum; ito ay bababa sa
+            19.56% sa Grade 6, 1.36% sa Grade 10, at 0.47% sa Grade 12. Nangangahulugan ito na 70% ng mga mag-aaral sa
+            Grade 3 hanggang sa halos lahat ng nasa Senior High ay nahihirapang makabisado ang kurikulum sa batas na
+            ito. Kung matatapos ang Mass Promotion, malaking bilang ng mga mag-aaral ang maaaring mapigilan sa
+            pag-promote; ito pa lamang ay nagpapakita na ng malaking hamon sa pagbabago ng mga patakaran.</p>
+          <p>Ang pagtatapos ng Mass Promotion ay sumasalamin sa mga layunin ng Department of Education para sa kalidad
+            ng akademiko at tinutugunan ang problema ng mga kakulangan sa pagkatuto. Gayunpaman, ang pagbaba ng
+            kahusayan habang umuunlad ang mga mag-aaral sa mataas na antas ng grado ay nagpapakita ng mga hamong
+            haharapin ng maraming mag-aaral upang matugunan ang mga pamantayang ito. Bagama't mahalaga ang de-kalidad na
+            edukasyon, dapat itong maisagawa nang maayos upang matiyak na walang mag-aaral ang maiiwan. Sa huli, ang
+            de-kalidad na edukasyon ay dapat na balansehin sa kapakanan ng mga mag-aaral.</p>
+          <div class="editor-box">
+            <div class="editor-avatar">
+              <img src="Jedediah.jpg" alt="Editor">
+            </div>
+            <div class="editor-info">
+              <strong>Jedidah G. Dontongan</strong>
+              <span>Editorial Writer • Benguet State University 2025</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sports Section - One Article -->
+    <section class="section" id="sports">
+      <h2 class="section-title">Sports</h2>
+      <article class="article-card">
+        <div class="article-header">
+          <div class="image-container">
+            <img src="38632c2c-1f35-46a1-819e-f89967d7d067.jpg" alt="Sports" style="height: fit-content;">
+          </div>
+        </div>
+        <div class="article-body">
+          <span class="article-tag">Sports Feature</span>
+          <h3>Lannister Spikers, Pinadapa ang Baratheon Tamaraws; Pasok sa Provincial Meet</h3>
+          <div class="article-meta">April 14, 2025 • By nj gray p. tilcag, Sports Writer</div>
+          <p>Nanalo ang koponang Lannister Spikers sa isang malaking laban nila ng Baratheon Tammaraw noong Nobyembre
+            20, 2025. Ginanap ang laro sa Benguet State University Open Court. Nagtapos ang laba...</p>
+        </div>
+        <a href="Sports - The Frontline Feed.html" class="read-more" style="margin-left: 17px;margin-bottom: 20px;">Read
+          Full Story →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section" id="about">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-container">
+        <div class="about-header">
+          <h2>The Frontline Feed</h2>
+          <p>The official student publication of the 2025 Benguet State University</p>
+        </div>
+        <div class="about-content">
+          <div class="about-grid">
+            <div class="about-text">
+              <h3>Who are we?</h3>
+              <p>The Frontline Feed is a digital-first publishing platform dedicated to delivering
+                timely, accurate, and high-impact journalism. In an era of rapid information, we stand
+                at the vanguard of the news cycle, ensuring that the stories that matter most reach our
+                readers with clarity and depth. We don't just report the news; we provide the context needed
+                to understand a changing world.</p>
+            </div>
+          </div>
+
+          <!-- Writers Section -->
+          <div class="writer-card">
+            <div class="writer-photo">
+              <img src="Yenah.jpg" alt="Yenah D. Sangbaan">
+            </div>
+            <h4>Yenah D. Sangbaan</h4>
+            <div class="writer-role">News Writer</div>
+          </div>
+
+          <div class="writer-card">
+            <div class="writer-photo">
+              <img src="NJ.jpg" alt="NJ Gray P. Tilcag">
+            </div>
+            <h4>NJ Gray P. Tilcag</h4>
+            <div class="writer-role">Sports Writer</div>
+          </div>
+
+          <div class="writer-card">
+            <div class="writer-photo">
+              <img src="Jedediah.jpg" alt="Jedidiah G. Dontongan">
+            </div>
+            <h4>Jedidiah G. Dontongan</h4>
+            <div class="writer-role">Editorial Writer</div>
+          </div>
+
+          <div class="writer-card">
+            <div class="writer-photo">
+              <img src="AJ.jpg" alt="Alma Jane B. Bagsiao">
+            </div>
+            <h4>Alma Jane B. Bagsiao</h4>
+            <div class="writer-role">Layout Artist</div>
+          </div>
+
+          <div class="writer-card">
+            <div class="writer-photo">
+              <img src="Kaori.jpg" alt="Kaori Brielle P. Libunao">
+            </div>
+            <h4>Kaori Brielle P. Libunao</h4>
+            <div class="writer-role">Editorial Cartoonist</div>
+          </div>
+        </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>The Frontline Feed</h3>
+      <p>The official student publication documenting the 2025 Division Schools Press Conference. Celebrating youth
+        journalism excellence across all platforms.</p>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 The Frontline Feed. All rights reserved. | Benguet State University - Secondary Laboratory School
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling and active nav highlighting
+    document.querySelectorAll('.nav a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Update active nav item on scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section, .hero');
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - 100)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

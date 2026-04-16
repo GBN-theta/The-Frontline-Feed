@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Editorial - The Frontline Feed</title>
+ <style>
+  * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+  }
+
+  :root {
+   --primary-yellow: #FFD700;
+   --gold: #D4AF37;
+   --dark-text: #2C2C2C;
+   --light-bg: #F5F5F0;
+   --paper-white: #FAF9F6;
+   --accent-blue: #1E3A5F;
+   --card-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+   --hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  html {
+   font-size: 16px;
+   scroll-behavior: smooth;
+   scroll-padding-top: 70px;
+  }
+
+  body {
+   font-family: 'Georgia', 'Times New Roman', serif;
+   background-color: var(--light-bg);
+   color: var(--dark-text);
+   line-height: 1.6;
+   overflow-x: hidden;
+  }
+
+  /* Header */
+  .header {
+   background: linear-gradient(135deg, var(--paper-white) 0%, var(--light-bg) 100%);
+   padding: clamp(20px, 5vw, 40px) clamp(15px, 3vw, 30px);
+   text-align: center;
+   border-bottom: 4px solid var(--accent-blue);
+  }
+
+  .logo-container {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: clamp(15px, 3vw, 30px);
+   flex-wrap: wrap;
+   max-width: 1000px;
+   margin: 0 auto;
+  }
+
+  .mascot {
+   width: clamp(80px, 15vw, 150px);
+   height: clamp(80px, 15vw, 150px);
+   background: radial-gradient(circle, var(--primary-yellow) 30%, var(--gold) 70%);
+   border-radius: 50%;
+   box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   animation: float 6s ease-in-out infinite;
+   flex-shrink: 0;
+  }
+
+  .mascot::before {
+   content: "☀️";
+   font-size: clamp(40px, 8vw, 80px);
+   filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+  }
+
+  @keyframes float {
+
+   0%,
+   100% {
+    transform: translateY(0px) rotate(0deg);
+   }
+
+   50% {
+    transform: translateY(-10px) rotate(5deg);
+   }
+  }
+
+  .title-section {
+   text-align: center;
+  }
+
+  @media (min-width: 768px) {
+   .title-section {
+    text-align: left;
+   }
+  }
+
+  .main-title {
+   font-size: clamp(1.8rem, 6vw, 4rem);
+   font-weight: 700;
+   color: var(--dark-text);
+   text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+   letter-spacing: -1px;
+   line-height: 1.1;
+  }
+
+  .subtitle {
+   font-size: clamp(0.9rem, 2vw, 1.2rem);
+   color: var(--dark-text);
+   margin-top: 10px;
+   font-weight: 600;
+   max-width: 500px;
+   line-height: 1.4;
+  }
+
+  .volume-info {
+   display: inline-block;
+   margin-top: 15px;
+   padding: 6px 20px;
+   background: var(--accent-blue);
+   color: white;
+   font-weight: 600;
+   font-size: clamp(0.8rem, 1.5vw, 1rem);
+   letter-spacing: 2px;
+  }
+
+  /* Navigation */
+  .nav {
+   background: var(--accent-blue);
+   padding: 0;
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav ul {
+   list-style: none;
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   max-width: 1200px;
+   margin: 0 auto;
+  }
+
+  .nav li {
+   position: relative;
+  }
+
+  .nav a {
+   display: block;
+   padding: clamp(12px, 2vw, 18px) clamp(15px, 3vw, 30px);
+   color: white;
+   text-decoration: none;
+   font-weight: 500;
+   transition: all 0.3s ease;
+   text-transform: uppercase;
+   font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+   letter-spacing: 1px;
+  }
+
+  .nav a:hover {
+   background: rgba(255, 255, 255, 0.1);
+   color: var(--primary-yellow);
+  }
+
+  .nav a.active {
+   background: rgba(255, 255, 255, 0.15);
+   color: var(--primary-yellow);
+  }
+
+  /* Main Container */
+  .container {
+   max-width: 1400px;
+   margin: 0 auto;
+   padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 30px);
+  }
+
+  /* Section Styling */
+  .section {
+   margin-bottom: clamp(40px, 8vw, 80px);
+   scroll-margin-top: 80px;
+  }
+
+  .section-title {
+   font-size: clamp(1.5rem, 4vw, 2.2rem);
+   margin-bottom: clamp(20px, 4vw, 30px);
+   padding-bottom: 10px;
+   border-bottom: 3px solid var(--primary-yellow);
+   display: inline-block;
+  }
+
+  /* Hero Section */
+  .hero {
+   background: var(--paper-white);
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: var(--card-shadow);
+   margin-bottom: clamp(40px, 8vw, 80px);
+   display: grid;
+   grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+   .hero {
+    grid-template-columns: 1fr 1fr;
+   }
+  }
+
+  .hero-image {
+   background: linear-gradient(135deg, var(--gold) 0%, var(--primary-yellow) 100%);
+   min-height: clamp(250px, 40vw, 400px);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: clamp(4rem, 10vw, 6rem);
+   position: relative;
+   overflow: hidden;
+  }
+
+  .hero-image::after {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   background: repeating-linear-gradient(45deg,
+     transparent,
+     transparent 10px,
+     rgba(255, 255, 255, 0.1) 10px,
+     rgba(255, 255, 255, 0.1) 20px);
+   animation: shine 20s linear infinite;
+  }
+
+  @keyframes shine {
+   0% {
+    transform: translateX(-50px);
+   }
+
+   100% {
+    transform: translateX(50px);
+   }
+  }
+
+  .hero-content {
+   padding: clamp(30px, 5vw, 50px);
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+  }
+
+  .hero-tag {
+   display: inline-block;
+   background: var(--primary-yellow);
+   color: var(--dark-text);
+   padding: 6px 18px;
+   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 2px;
+   margin-bottom: 20px;
+   width: fit-content;
+  }
+
+  .hero h2 {
+   font-size: clamp(1.5rem, 4vw, 2.5rem);
+   margin-bottom: 20px;
+   line-height: 1.2;
+   color: var(--dark-text);
+  }
+
+  .hero p {
+   font-size: clamp(1rem, 2vw, 1.15rem);
+   color: #555;
+   margin-bottom: 25px;
+   line-height: 1.7;
+  }
+
+  /* Article Cards */
+  .article-card {
+   background: var(--paper-white);
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: var(--card-shadow);
+   transition: all 0.3s ease;
+   margin-bottom: clamp(30px, 5vw, 40px);
+  }
+
+  .article-card:hover {
+   box-shadow: var(--hover-shadow);
+  }
+
+  .article-header {
+   background: linear-gradient(135deg, var(--gold) 0%, var(--primary-yellow) 100%);
+   padding: clamp(30px, 5vw, 50px);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: clamp(3rem, 8vw, 5rem);
+   position: relative;
+   overflow: hidden;
+  }
+
+  .article-header::after {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   background: repeating-linear-gradient(45deg,
+     transparent,
+     transparent 10px,
+     rgba(255, 255, 255, 0.1) 10px,
+     rgba(255, 255, 255, 0.1) 20px);
+  }
+
+  .article-body {
+   padding: clamp(25px, 5vw, 40px);
+  }
+
+  .article-tag {
+   display: inline-block;
+   background: var(--primary-yellow);
+   color: var(--dark-text);
+   padding: 5px 15px;
+   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   margin-bottom: 15px;
+  }
+
+  .article-card h3 {
+   font-size: clamp(1.3rem, 3vw, 1.8rem);
+   margin-bottom: 15px;
+   line-height: 1.3;
+   color: var(--dark-text);
+  }
+
+  .article-meta {
+   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+   color: #888;
+   margin-bottom: 20px;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+  }
+
+  .article-card p {
+   color: #555;
+   font-size: clamp(0.95rem, 2vw, 1.05rem);
+   line-height: 1.7;
+   margin-bottom: 15px;
+  }
+
+  .read-more {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   color: var(--accent-blue);
+   text-decoration: none;
+   font-weight: 700;
+   text-transform: uppercase;
+   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+   letter-spacing: 1px;
+   transition: gap 0.3s ease;
+   margin-top: 10px;
+  }
+
+  .read-more:hover {
+   gap: 12px;
+  }
+
+  /* Editorial Section */
+  .editorial-card {
+   background: var(--accent-blue);
+   color: white;
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: var(--card-shadow);
+   margin-bottom: clamp(30px, 5vw, 40px);
+  }
+
+  .editorial-header {
+   background: rgba(255, 255, 255, 0.1);
+   padding: clamp(30px, 5vw, 50px);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: clamp(3rem, 8vw, 5rem);
+  }
+
+  .editorial-body {
+   padding: clamp(25px, 5vw, 40px);
+   position: relative;
+  }
+
+  .editorial-body::before {
+   content: "" ";
+ position: absolute;
+   top: 20px;
+   left: 30px;
+   font-size: clamp(80px, 12vw, 120px);
+   opacity: 0.1;
+   font-family: Georgia, serif;
+   line-height: 1;
+  }
+
+  .editorial-card h3 {
+   font-size: clamp(1.3rem, 3vw, 1.8rem);
+   margin-bottom: 20px;
+   color: var(--primary-yellow);
+   position: relative;
+  }
+
+  .editorial-card p {
+   font-size: clamp(1rem, 2vw, 1.15rem);
+   line-height: 1.8;
+   opacity: 0.95;
+   font-style: italic;
+   position: relative;
+  }
+
+  .editor-box {
+   margin-top: 30px;
+   padding-top: 20px;
+   border-top: 1px solid rgba(255, 255, 255, 0.2);
+   display: flex;
+   align-items: center;
+   gap: 15px;
+   position: relative;
+  }
+
+  .editor-avatar {
+   width: clamp(50px, 8vw, 60px);
+   height: clamp(50px, 8vw, 60px);
+   border-radius: 50%;
+   background: var(--primary-yellow);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+   flex-shrink: 0;
+  }
+
+  .editor-info strong {
+   display: block;
+   color: var(--primary-yellow);
+   font-size: clamp(0.9rem, 2vw, 1rem);
+  }
+
+  .editor-info span {
+   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+   opacity: 0.8;
+  }
+
+  /* Footer */
+  .footer {
+   background: var(--dark-text);
+   color: white;
+   padding: clamp(40px, 8vw, 60px) clamp(20px, 4vw, 30px) 30px;
+  }
+
+  .footer-content {
+   max-width: 1200px;
+   margin: 0 auto;
+   text-align: center;
+  }
+
+  .footer h3 {
+   color: var(--primary-yellow);
+   margin-bottom: 15px;
+   font-size: clamp(1.2rem, 3vw, 1.5rem);
+  }
+
+  .footer p {
+   color: #aaa;
+   font-size: clamp(0.85rem, 2vw, 1rem);
+   line-height: 1.6;
+   max-width: 600px;
+   margin: 0 auto;
+  }
+
+  .footer-bottom {
+   max-width: 1200px;
+   margin: 30px auto 0;
+   padding-top: 20px;
+   border-top: 1px solid #444;
+   text-align: center;
+   color: #666;
+   font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+  }
+ </style>
+ <base target="_blank">
+</head>
+
+<body>
+
+ <!-- Header -->
+ <header class="header" id="home">
+  <div class="logo-container">
+   <div class="mascot"></div>
+   <div class="title-section">
+    <h1 class="main-title">The Frontline Feed</h1>
+    <p class="subtitle">Navigating the noise to bring you the stories that define our world.</p>
+    <span class="volume-info">Volume 1 \ Issue 1</span>
+   </div>
+  </div>
+ </header>
+
+ <!-- Navigation -->
+ <nav class="nav">
+  <ul>
+   <li><a href="The Frontline Feed.html">Home</a></li>
+   <li><a href="News - The Frontline Feed.html">News</a></li>
+   <li><a href="#hero" class="active">Editorial</a></li>
+   <li><a href="#editorials">Featured</a></li>
+   <li><a href="About - The Frontline Feed.html">About Us</a></li>
+  </ul>
+ </nav>
+
+ <!-- Main Content -->
+ <main class="container">
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+   <div class="hero-image">✍️</div>
+   <div class="hero-content">
+    <span class="hero-tag">Editorial</span>
+    <h2>Voices That Matter</h2>
+    <p>Welcome to the Editorial section of The Frontline Feed. Here we share thoughtful commentary, critical analysis,
+     and perspective pieces that explore the stories behind the headlines. Our editors and columnists bring diverse
+     viewpoints to the most pressing issues facing our community and the world.</p>
+    <a href="#editorials" class="read-more">Read Our Editorials →</a>
+   </div>
+  </section>
+
+  <!-- Editorial Articles -->
+  <section class="section" id="editorials">
+   <h2 class="section-title">Featured Editorials</h2>
+
+   <!-- Editorial 1 -->
+   <article class="editorial-card">
+    <div class="editorial-header">✍️</div>
+    <div class="editorial-body">
+     <span class="article-tag" style="background: rgba(255,255,255,0.2); color: white;">Editorial</span>
+     <h3>The Voice of Truth: Why Student Journalism Matters Now More Than Ever</h3>
+     <div class="article-meta" style="color: rgba(255,255,255,0.7);">April 14, 2025 • Editorial Board</div>
+     <p>As we launch this inaugural issue of The Frontline Feed, we embrace the spirit of truth, integrity, and
+      creativity that defines student journalism. This publication represents the collective voice of young journalists
+      dedicated to storytelling that matters. In an age of information overload, we commit to being the frontline of
+      credible, meaningful narratives.</p>
+     <p>Student journalism serves as a crucial training ground for the next generation of media professionals. It is
+      here, within the walls of our schools and the pages of our publications, that we learn not just the mechanics of
+      writing and reporting, but the heavier responsibilities that come with the power to inform and influence.</p>
+     <p>We stand at a unique moment in history where the lines between fact and fiction have become increasingly
+      blurred. The rise of social media has democratized information sharing, but it has also enabled the rapid spread
+      of misinformation. In this environment, the role of the journalist—one who verifies, contextualizes, and presents
+      information responsibly—becomes not just relevant, but essential.</p>
+     <p>To our fellow student journalists, we say: keep questioning, keep seeking, keep writing. The stories you tell
+      today are shaping the world of tomorrow. And to our readers, we promise to honor your trust with every word we
+      publish.</p>
+     <div class="editor-box">
+      <div class="editor-avatar">✍️</div>
+      <div class="editor-info">
+       <strong>The Editorial Board</strong>
+       <span>The Frontline Feed • Division Schools Press Conference 2025</span>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- Editorial 2 -->
+   <article class="editorial-card">
+    <div class="editorial-header">💭</div>
+    <div class="editorial-body">
+     <span class="article-tag" style="background: rgba(255,255,255,0.2); color: white;">Column</span>
+     <h3>Building Bridges Through Storytelling</h3>
+     <div class="article-meta" style="color: rgba(255,255,255,0.7);">April 13, 2025 • Sarah Kim</div>
+     <p>In a world that often feels divided, journalism has the unique power to bring us together. When we tell stories
+      that reflect the diversity of human experience, we create opportunities for understanding and empathy. The
+      participants at this year's press conference represent schools and communities from across our division—each with
+      their own unique perspectives and narratives.</p>
+     <p>During the opening ceremony, I was struck by the energy and enthusiasm of young journalists eager to share their
+      voices. Some were covering breaking news, others focusing on human interest stories, still others capturing the
+      visual drama of sports competition. Yet all were united by a common purpose: to inform, to inspire, and to make a
+      difference through their work.</p>
+     <p>As we move forward in our careers, let us remember that journalism is fundamentally an act of connection. Every
+      story we tell, every interview we conduct, every photograph we take is an opportunity to build understanding and
+      to foster the kind of dialogue that strengthens our communities. This is the true power of the press, and this is
+      what we celebrate today.</p>
+     <div class="editor-box">
+      <div class="editor-avatar">👤</div>
+      <div class="editor-info">
+       <strong>Sarah Kim</strong>
+       <span>Features Writer • The Frontline Feed</span>
+      </div>
+     </div>
+    </div>
+   </article>
+
+  </section>
+
+ </main>
+
+ <!-- Footer -->
+ <footer class="footer">
+  <div class="footer-content">
+   <h3>The Frontline Feed</h3>
+   <p>The official student publication documenting the 2025 Division Schools Press Conference. Celebrating youth
+    journalism excellence across all platforms.</p>
+  </div>
+  <div class="footer-bottom">
+   <p>&copy; 2025 The Frontline Feed. All rights reserved. |</p>
+  </div>
+ </footer>
+
+ <script>
+  // Smooth scrolling and active nav highlighting
+  document.querySelectorAll('.nav a').forEach(anchor => {
+   anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    // Only prevent default for internal anchor links
+    if (href.startsWith('#')) {
+     e.preventDefault();
+     const target = document.querySelector(href);
+     if (target) {
+      target.scrollIntoView({
+       behavior: 'smooth',
+       block: 'start'
+      });
+     }
+    }
+   });
+  });
+
+  // Update active nav item on scroll
+  window.addEventListener('scroll', () => {
+   let current = '';
+   const sections = document.querySelectorAll('section, .hero');
+
+   sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    if (scrollY >= (sectionTop - 100)) {
+     current = section.getAttribute('id');
+    }
+   });
+
+   document.querySelectorAll('.nav a').forEach(link => {
+    link.classList.remove('active');
+    const href = link.getAttribute('href');
+    if (href === '#' + current) {
+     link.classList.add('active');
+    }
+   });
+  });
+ </script>
+
+</body>
+
+</html>
